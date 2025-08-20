@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load crispy_forms_filters %}
+
+{% block content %}
+  <h1>
+    TODO list
+    <a href="{% url 'app:task_create' %}" class="btn btn-primary link-to-page">
+      Create
+    </a>
+  </h1>
+  {% if to_do_list %}
+    <ul>
+      {% for task in to_do_list %}
+        <li>
+          {{ task.content }} {{ task.done }}
+          created: {{ task.datetime }}
+          {% if task.deadline %}
+            deadline: {{ task.deadline }}
+          {% endif %}
+          Tags: {{ task.tags }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>There are no tasks, well done!</p>
+  {% endif %}
+{% endblock %}
