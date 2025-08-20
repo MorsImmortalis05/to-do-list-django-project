@@ -40,7 +40,7 @@ class TaskCreateView(generic.CreateView):
 class TaskUpdateView(generic.UpdateView):
     model = Task
     form_class = TaskForm
-    success_url = reverse_lazy("app:task_list")
+    success_url = reverse_lazy("app:index")
     template_name = "app/task_form.html"
 
 
